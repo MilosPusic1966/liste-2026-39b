@@ -95,9 +95,54 @@ namespace liste_2026_39b
         {
             return 0;
         }
-        public string BF()
+        public string BF(int poc)
         {
-            return "";
+            string rez = "";
+            int[] T = new int[cvor.Length];
+            for (int i = 0; i < cvor.Length; i++)
+            {
+                T[i] = 99;
+            }
+            T[poc] = 0;
+            List<grana_t> grane_t = new List<grana_t>();
+            for (int i = 0; i < cvor.Length; i++)
+            {
+                foreach (grana g in lista[i])
+                {
+                    grana_t nova = new grana_t();
+                    nova.Od = i;
+                    nova.Do = g.kraj;
+                    nova.W = g.tezina;
+                    grane_t.Add(nova);
+                }
+            }
+                int iter = 0;
+                while (iter < cvor.Length)
+                {
+                    int bilo = 0;
+                    for (int i = 0; i< grane_t.Count; i++)
+                    {
+                        if (T[grane_t[i].Od] + grane_t[i].W < T[grane_t[i].Do])
+                        {
+                            T[grane_t[i].Do] = T[grane_t[i].Od] + grane_t[i].W;
+                            bilo = 1;
+                        }
+                    }
+                    if (bilo == 0) break;
+                    iter++;
+                }
+                if (iter == cvor.Length)
+                {
+                    rez = "Postoji negativan ciklus"+iter.ToString();
+                }
+                else
+                {
+                    for (int i = 0; i < cvor.Length; i++)
+                    {
+                        rez += $"Cvor {i} = {cvor[i]} Tezina={T[i]}\n";
+                }
+            }
+            return rez;
         }
     }
 }

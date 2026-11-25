@@ -25,6 +25,9 @@ namespace liste_2026_39b
                 Console.WriteLine("5: L-M");
                 Console.WriteLine("6: M-L");
                 Console.WriteLine("7: Usmeren");
+                Console.WriteLine("8: Povezan");
+                Console.WriteLine("9: Dajkstra");
+                Console.WriteLine("10: BF");
                 Console.WriteLine("0: Kraj");
                 n = Convert.ToInt32(Console.ReadLine());
                 switch (n)
@@ -62,6 +65,14 @@ namespace liste_2026_39b
                             {
                                 Console.WriteLine("Graf je usmeren");
                             }
+                        }
+                        break;
+                    case 10:
+                        if (novi != null)
+                        {
+                            Console.WriteLine("Koji je pocetni cvor?");
+                            int poc = Convert.ToInt32(Console.ReadLine());
+                            Console.WriteLine(novi.BF(poc));
                         }
                         break;
                     default:

@@ -11,4 +11,11 @@ namespace liste_2026_39b
         public int kraj;
         public int tezina;
     }
+    internal class grana_t
+    {
+        public int Od;
+        public int Do;
+        public int W;
+
+    }
 }
