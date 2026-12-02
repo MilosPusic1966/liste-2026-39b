@@ -109,40 +109,114 @@ namespace liste_2026_39b
             {
                 foreach (grana g in lista[i])
                 {
-                    grana_t nova = new grana_t();
-                    nova.Od = i;
-                    nova.Do = g.kraj;
-                    nova.W = g.tezina;
-                    grane_t.Add(nova);
+                    grana_t Nova = new grana_t();
+                    Nova.Od = i;
+                    Nova.Do = g.kraj;
+                    Nova.W = g.tezina;
+                    grane_t.Add(Nova);
                 }
             }
-                int iter = 0;
-                while (iter < cvor.Length)
+            int iter = 0;
+            while (iter < cvor.Length)
+            {
+                int bilo = 0;
+                for (int i = 0; i < grane_t.Count; i++)
                 {
-                    int bilo = 0;
-                    for (int i = 0; i< grane_t.Count; i++)
+                    if (T[grane_t[i].Od] + grane_t[i].W < T[grane_t[i].Do])
                     {
-                        if (T[grane_t[i].Od] + grane_t[i].W < T[grane_t[i].Do])
-                        {
-                            T[grane_t[i].Do] = T[grane_t[i].Od] + grane_t[i].W;
-                            bilo = 1;
-                        }
+                        T[grane_t[i].Do] = T[grane_t[i].Od] + grane_t[i].W;
+                        bilo = 1;
                     }
-                    if (bilo == 0) break;
-                    iter++;
                 }
-                if (iter == cvor.Length)
+                if (bilo == 0) break;
+                iter++;
+            }
+            if (iter == cvor.Length)
+            {
+                rez = "Postoji negativan ciklus";
+            }
+            else
+            {
+                for (int i = 0; i < cvor.Length; i++)
                 {
-                    rez = "Postoji negativan ciklus"+iter.ToString();
+                    rez += $"Cvor {i} {cvor[i]} Tezina {T[i]}\n";
+                }
+            }
+            // ispis rezultata
+            return rez;
+        }
+        public string Kruskal()
+        {
+            // dodatni niz koji ce da cuva kojoj oblasti pripada svaki cvor
+            int[] Oblast = new int[cvor.Length];
+            for (int i = 0; i < cvor.Length; i++) Oblast[i] = 0;
+            int brojac_oblasti = 0;
+
+            // lista svih grana u grafu
+            List<grana_t> svi = new List<grana_t>();
+            
+            for (int i = 0; i < cvor.Length; i++)
+            {
+                foreach (grana g in lista[i])
+                {
+                    grana_t Nova = new grana_t();
+                    Nova.Od = i;
+                    Nova.Do = g.kraj;
+                    Nova.W = g.tezina;
+                    svi.Add(Nova);
+                }
+            }
+            // lista grana koje su u resenju
+            List<grana_t> resenje = new List<grana_t>();
+            while (resenje.Count < cvor.Length - 1)
+            {
+                grana_t min = new grana_t();
+                min.W = int.MaxValue;
+                foreach (grana_t g in svi)
+                {
+                    if (g.W < min.W) min = g;
+                }
+                // imamo minimum, proveravamo oblasti
+                // ako su obe 0
+                if (Oblast[min.Od] == 0 && Oblast[min.Do] == 0)
+                {
+                    brojac_oblasti++;
+                    Oblast[min.Od] = brojac_oblasti;
+                    Oblast[min.Do] = brojac_oblasti;
+                    resenje.Add(min);
+                }
+                else if (Oblast[min.Od] == 0)
+                {
+                    // jedan je 0, drugi nije
+                    Oblast[min.Od] = Oblast[min.Do];
+                    resenje.Add(min);
+                }
+                else if (Oblast[min.Do] == 0)
+                {
+                    // jedan je 0, drugi nije
+                    Oblast[min.Do] = Oblast[min.Od];
+                    resenje.Add(min);
                 }
                 else
+                if (Oblast[min.Od] != Oblast[min.Do])
                 {
+                    // ako su razlicite oblasti, spajamo ih
+                    resenje.Add(min);
+                    int stara = Oblast[min.Do];
+                    int nova = Oblast[min.Od];
                     for (int i = 0; i < cvor.Length; i++)
                     {
-                        rez += $"Cvor {i} = {cvor[i]} Tezina={T[i]}\n";
+                        if (Oblast[i] == stara) Oblast[i] = nova;
+                    }
                 }
+                // u svakom slucaju brisemo granu
+                svi.Remove(min);
             }
-            return rez;
+            for (int i = 0; i < resenje.Count; i++)
+            {
+                Console.WriteLine($"Grana {resenje[i].Od} - {resenje[i].Do} Tezina {resenje[i].W}");
+            }
+            return null;
         }
     }
 }

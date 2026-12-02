@@ -28,6 +28,7 @@ namespace liste_2026_39b
                 Console.WriteLine("8: Povezan");
                 Console.WriteLine("9: Dajkstra");
                 Console.WriteLine("10: BF");
+                Console.WriteLine("11: Kruskal");
                 Console.WriteLine("0: Kraj");
                 n = Convert.ToInt32(Console.ReadLine());
                 switch (n)
@@ -75,6 +76,12 @@ namespace liste_2026_39b
                             Console.WriteLine(novi.BF(poc));
                         }
                         break;
+                        case 11:
+                            if (novi != null)
+                            {
+                                Console.WriteLine(novi.Kruskal());
+                            }
+                            break;
                     default:
                         break;
                 }
